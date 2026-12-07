@@ -466,8 +466,8 @@
 
 
 .booking-btn:hover {
-    background-color: white;
-    color: #0b3d5c;
+    background-color: #0b3d5c;
+    color: white;
     /* display:none; */
     transform: translateY(-2px);
 }
