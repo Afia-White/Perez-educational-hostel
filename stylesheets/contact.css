@@ -4,10 +4,7 @@
 ========================================= */
 
 .contact-hero {
-    background-image:linear-gradient( 
-        rgba(0,0,0,0.1),
-        rgba(0,0,0,0.1)
-    ), url("/images/contact.jpg"); 
+    background-image: url("/images/contact.jpg"); 
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;

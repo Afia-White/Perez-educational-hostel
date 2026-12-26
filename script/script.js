@@ -1,3 +1,178 @@
+
+// ======================================
+// 1. IMPORT FIREBASE
+// ======================================
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+
+// ======================================
+// 2. FIREBASE CONFIGURATION
+// ======================================
+
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+};
+
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+// Initialize Firestore
+const db = getFirestore(app);
+
+
+// ======================================
+// 3. GET BOOKING ELEMENTS
+// ======================================
+
+const bookNowBtn = document.getElementById("bookNowBtn");
+
+const bookingForm = document.getElementById("bookingForm");
+
+const bookingModalElement =
+    document.getElementById("bookingModal");
+
+const bookingSuccess =
+    document.getElementById("bookingSuccess");
+
+
+// Bootstrap modal
+const bookingPopup =
+    bootstrap.Modal.getOrCreateInstance(bookingModalElement);
+
+
+// ======================================
+// 4. OPEN BOOKING FORM
+// ======================================
+
+bookNowBtn.addEventListener("click", function () {
+
+    bookingForm.reset();
+
+    bookingSuccess.classList.add("d-none");
+
+    bookingPopup.show();
+
+});
+
+
+// ======================================
+// 5. SUBMIT BOOKING TO FIREBASE
+// ======================================
+
+bookingForm.addEventListener("submit", async function (e) {
+
+    e.preventDefault();
+
+    // Get booking information
+    const fullName =
+        document.getElementById("fullName").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const roomType =
+        document.getElementById("roomType").value;
+
+    const checkIn =
+        document.getElementById("checkIn").value;
+
+    const duration =
+        document.getElementById("duration").value;
+
+    const message =
+        document.getElementById("message").value.trim();
+
+
+    // Prevent empty required fields
+    if (!fullName || !email || !phone ||
+        !roomType || !checkIn || !duration) {
+
+        alert("Please fill in all required fields.");
+
+        return;
+    }
+
+
+    // Find submit button
+    const submitButton =
+        bookingForm.querySelector(".submit-booking-btn");
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+
+    try {
+
+        // Send booking information to Firestore
+        await addDoc(collection(db, "bookings"), {
+
+            fullName: fullName,
+            email: email,
+            phone: phone,
+            roomType: roomType,
+            checkIn: checkIn,
+            duration: duration,
+            message: message,
+
+            status: "Pending",
+
+            createdAt: serverTimestamp()
+
+        });
+
+
+        // Show success message
+        bookingSuccess.classList.remove("d-none");
+
+        // Clear form
+        bookingForm.reset();
+
+
+        // Close popup automatically
+        setTimeout(function () {
+
+            bookingPopup.hide();
+
+            bookingSuccess.classList.add("d-none");
+
+        }, 2000);
+
+
+    } catch (error) {
+
+        console.error("Booking error:", error);
+
+        alert("Booking failed. Please try again.");
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Booking";
+
+    }
+
+});
+
+
 /* =========================================
    FEATURED CARD SCROLL ANIMATION
 ========================================= */
